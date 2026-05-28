@@ -1,0 +1,113 @@
+# ==========================================
+# SMART NAAC GRADE PREDICTOR
+# Mini Project using Python
+# ==========================================
+
+class College:
+    def __init__(self, name, research, placements,
+                 infrastructure, faculty,
+                 labs, sports, innovation,
+                 student_support):
+
+        self.name = name
+        self.research = research
+        self.placements = placements
+        self.infrastructure = infrastructure
+        self.faculty = faculty
+        self.labs = labs
+        self.sports = sports
+        self.innovation = innovation
+        self.student_support = student_support
+
+    # Calculate weighted score
+    def calculate_score(self):
+
+        score = (
+            self.research * 0.20 +
+            self.placements * 0.20 +
+            self.infrastructure * 0.15 +
+            self.faculty * 0.15 +
+            self.labs * 0.10 +
+            self.sports * 0.05 +
+            self.innovation * 0.10 +
+            self.student_support * 0.05
+        )
+
+        return round(score, 2)
+
+    # Predict NAAC Grade
+    def predict_grade(self):
+
+        score = self.calculate_score()
+
+        if score >= 9:
+            return "A++"
+        elif score >= 8:
+            return "A+"
+        elif score >= 7:
+            return "A"
+        elif score >= 6:
+            return "B++"
+        elif score >= 5:
+            return "B+"
+        elif score >= 4:
+            return "B"
+        else:
+            return "C"
+
+    # Display Report
+    def generate_report(self):
+
+        print("\n" + "=" * 50)
+        print("        COLLEGE NAAC ANALYSIS REPORT")
+        print("=" * 50)
+
+        print(f"College Name        : {self.name}")
+        print(f"Research Score      : {self.research}/10")
+        print(f"Placement Score     : {self.placements}/10")
+        print(f"Infrastructure      : {self.infrastructure}/10")
+        print(f"Faculty Quality     : {self.faculty}/10")
+        print(f"Labs & Innovation   : {self.labs}/10")
+        print(f"Sports Activities   : {self.sports}/10")
+        print(f"Innovation Index    : {self.innovation}/10")
+        print(f"Student Support     : {self.student_support}/10")
+
+        print("-" * 50)
+
+        print(f"Overall Score       : {self.calculate_score()}/10")
+        print(f"Predicted NAAC Grade: {self.predict_grade()}")
+
+        print("=" * 50)
+
+
+# ==========================================
+# MAIN PROGRAM
+# ==========================================
+
+print("\nSMART NAAC GRADE PREDICTOR")
+print("-" * 40)
+
+name = input("Enter College Name: ")
+
+research = float(input("Research Score (0-10): "))
+placements = float(input("Placement Score (0-10): "))
+infrastructure = float(input("Infrastructure Score (0-10): "))
+faculty = float(input("Faculty Quality Score (0-10): "))
+labs = float(input("Labs Score (0-10): "))
+sports = float(input("Sports Score (0-10): "))
+innovation = float(input("Innovation Score (0-10): "))
+student_support = float(input("Student Support Score (0-10): "))
+
+college = College(
+    name,
+    research,
+    placements,
+    infrastructure,
+    faculty,
+    labs,
+    sports,
+    innovation,
+    student_support
+)
+
+college.generate_report()
